@@ -64,5 +64,11 @@ app.get("/payment/status/:txId", async (req, res) => {
 
 app.get("/health", (_, res) => res.json({ ok: true }));
 
+app.get("/myip", async (_, res) => {
+  const r = await fetch("https://api.ipify.org?format=json");
+  const data = await r.json();
+  res.json(data);
+});
+
 const PORT = process.env.PORT || 3001;
 app.listen(PORT, () => console.log(`CinetPay proxy on port ${PORT}`));
